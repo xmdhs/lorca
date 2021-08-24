@@ -178,13 +178,18 @@ func (u *ui) Bounds() (Bounds, error) {
 
 func (u *ui) Cookie() ([]CookieResultCooky, error) {
 	j, err := u.chrome.send("Network.getCookies", nil)
+	if err != nil {
+		return nil, fmt.Errorf("ui.Cookie: %w", err)
+	}
+	type cookieResult struct {
+		Cookies []CookieResultCooky `json:"cookies"`
+	}
 	c := cookieResult{}
-	json.Unmarshal([]byte(j), &c)
-	return c.Cookies, err
-}
-
-type cookieResult struct {
-	Cookies []CookieResultCooky `json:"cookies"`
+	err = json.Unmarshal([]byte(j), &c)
+	if err != nil {
+		return nil, fmt.Errorf("ui.Cookie: %w", err)
+	}
+	return c.Cookies, nil
 }
 
 type CookieResultCooky struct {

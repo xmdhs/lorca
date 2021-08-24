@@ -152,9 +152,12 @@ func TestFunctionReturnTypes(t *testing.T) {
 }
 
 func Test_ui_Cookie(t *testing.T) {
-	ui, err := New("https://www.mcbbs.net", "", 480, 320, "")
+	ui, err := New("https://github.com/", "", 480, 320, "")
 	if err != nil {
 		t.Fatal(err)
 	}
-	ui.Cookie()
+	_, err = ui.Cookie()
+	if err == nil {
+		t.Fatal(err)
+	}
 }
