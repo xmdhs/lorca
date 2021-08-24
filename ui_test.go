@@ -150,14 +150,3 @@ func TestFunctionReturnTypes(t *testing.T) {
 		t.Fatal(v)
 	}
 }
-
-func Test_ui_Cookie(t *testing.T) {
-	ui, err := New("https://github.com/", "", 480, 320, "")
-	if err != nil {
-		t.Fatal(err)
-	}
-	_, err = ui.Cookie()
-	if err == nil {
-		t.Fatal(err)
-	}
-}
